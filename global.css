@@ -1,0 +1,16 @@
+:root {
+  --black: #000000;
+}
+
+.content {
+  white-space: pre-wrap;
+  text-align: justify;
+  max-width: 80vw;
+  margin:0 auto;
+}
+
+@media (max-width: 768px) {
+  .content {
+    max-width: 95vw;
+  }
+}
