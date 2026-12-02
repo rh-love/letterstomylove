@@ -6,6 +6,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background-color: peachpuff;
 }
 
 .titleDiv {
@@ -51,10 +52,10 @@ main {
   margin-left: 20vw;
   margin-right: 20vw;
 
-  font-family: 'PT Sans', serif;
-  font-weight:700;
+  font-family: "PT Sans", serif;
+  font-weight: 700;
 
-  border: 0.3em solid #5b5a5a;
+  border: 0.3em solid #333;
   padding: 0.8em;
   border-radius: 1rem;
   background-color: #dfded4;
@@ -67,11 +68,12 @@ main {
   align-items: center;
 }
 
-#directory h2 {  border: 0.3rem solid #5b5a5a;
+#directory h2 {
+  border: 0.3rem solid #333;
 }
 
 #dirtable {
-  border: 0.3rem solid #5b5a5a;
+  border: 0.3rem solid #333;
   margin-top: -0.3rem;
   padding: 0.8em;
   /* padding-left: 1em;
@@ -80,13 +82,17 @@ main {
   background-color: #dfded4;
   color: #5d5c5c;
 
-  display:flex;
-  flex-direction:column;
-    align-items:center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
   min-width: 33vw;
 
   font-size: 1.2em;
-  font-family:'Trispace', serif;
+  font-family: "Trispace", serif;
   font-weight: 800;
+}
+
+#dirtable .link {
+  color: #5d5c5c;
 }

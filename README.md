@@ -1,1 +1,2 @@
-# letterstomylove
+# Letters to my Love
+letterstomylove is a personal project wherein I keep the letters I've written to my ex-girlfriend on a github sites webpage that is publicly accessible, so if something happens to them or me they are recoverable for those who I'd like to have them.
