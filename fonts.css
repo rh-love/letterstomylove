@@ -1,3 +1,5 @@
+/* ===== LEXEND FAMILY ===== */
+/* Lexend */
 @font-face {
   font-family: "Lexend";
   src: url("dependencies/fonts/Lexend/Lexend-VariableFont_wght.ttf")
@@ -6,6 +8,29 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Lexend Zetta */
+@font-face {
+  font-family: "Lexend Zetta";
+  src: url("dependencies/fonts/Lexend_Zetta/LexendZetta-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Lexend Tera */
+@font-face {
+  font-family: "Lexend Tera";
+  src: url("dependencies/fonts/Lexend_Tera/LexendTera-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* =============== */
+
+/* Mea Culpa */
 @font-face {
   font-family: "Mea Culpa";
   src: url("dependencies/fonts/Mea_Culpa/MeaCulpa-Regular.ttf")
@@ -16,12 +41,11 @@
 }
 
 /* Cormorant Garamond */
-
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("dependencies/fonts/Cormorant_Garamond/CormorantGaramond-VariableFont_wght.ttf")
     format("truetype");
-  font-weight: 100 900;
+  font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
@@ -29,7 +53,177 @@
   font-family: "Cormorant Garamond";
   src: url("dependencies/fonts/Cormorant_Garamond/CormorantGaramond-Italic-VariableFont_wght.ttf")
     format("truetype");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Courier Prime */
+@font-face {
+  font-family: "Courier Prime";
+  src: url("dependencies/fonts/Courier_Prime/CourierPrime-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("dependencies/fonts/Courier_Prime/CourierPrime-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: bold;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("dependencies/fonts/Courier_Prime/CourierPrime-BoldItalic.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: bold italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("dependencies/fonts/Courier_Prime/CourierPrime-Italic.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Domine */
+@font-face {
+  font-family: "Domine";
+  src: url("dependencies/fonts/Domine/Domine-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* EB Garamond */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("dependencies/fonts/EB_Garamond/EBGaramond-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("dependencies/fonts/EB_Garamond/EBGaramond-Italic-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Inter */
+@font-face {
+  font-family: "Inter";
+  src: url("dependencies/fonts/Inter/Inter-VariableFont_opsz\,wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("dependencies/fonts/Inter/Inter-Italic-VariableFont_opsz\,wght.ttf")
+    format("truetype");
   font-weight: 100 900;
   font-style: italic;
+  font-display: swap;
+}
+
+/* Libre Baskerville */
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("dependencies/fonts/Libre_Baskerville/LibreBaskerville-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("dependencies/fonts/Libre_Baskerville/LibreBaskerville-Italic-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ===== PT SANS FAMILY ===== */
+/* PT Sans */
+@font-face {
+  font-family: "PT Sans";
+  src: url("dependencies/fonts/PT_Sans/PTSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Sans";
+  src: url("dependencies/fonts/PT_Sans/PTSans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Sans";
+  src: url("dependencies/fonts/PT_Sans/PTSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Sans";
+  src: url("dependencies/fonts/PT_Sans/PTSans-BoldItalic.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* PT Sans Caption */
+@font-face {
+  font-family: "PT Sans Caption";
+  src: url("dependencies/fonts/PT_Sans_Caption/PTSansCaption-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Sans Caption";
+  src: url("dependencies/fonts/PT_Sans_Caption/PTSansCaption-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* =============== */
+
+/* Rouge Script */
+@font-face {
+  font-family: "Rouge Script";
+  src: url("dependencies/fonts/Rouge_Script/RougeScript-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Trispace */
+@font-face {
+  font-family: "Trispace";
+  src: url("dependencies/fonts/Trispace/Trispace-VariableFont_wdth\,wght.ttf")
+    format("truetype");
+  font-weight: 100 800;
+  font-width: 75 125;
+  font-style: normal;
   font-display: swap;
 }

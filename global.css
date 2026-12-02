@@ -4,6 +4,12 @@
   --black: #000000;
 }
 
+body {
+  background-color: peachpuff;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .content {
   white-space: pre-wrap;
   text-align: justify;
