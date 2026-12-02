@@ -227,3 +227,13 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Libertinus Mono */
+@font-face {
+  font-family: "Libertinus Mono";
+  src: url("dependencies/fonts/Libertinus_Mono/LibertinusMono-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

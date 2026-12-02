@@ -2,46 +2,14 @@
   --subtitle-size: 2em;
 }
 
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+section {
+  position:relative;
+  z-index: 2;
 }
 
-.titleDiv {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 30px;
-  font-size: 3rem;
-  gap: 1.6rem;
-}
-
-.titleDiv > * {
-  margin: 0;
-  line-height: 1.1; /* Prevents text lines from overlapping if they wrap */
-}
-
-.titleDiv h1 {
-  font-family: "Mea Culpa", cursive;
-}
-
-.titleDiv h2 {
-  font-size: 0.5em;
-  text-transform: uppercase;
-  font-family: "Domine", serif;
-
-  border: 0.1em solid #333;
-  padding: 0.1em;
-  padding-left: 1em;
-  padding-right: 1em;
-  border-radius: 1rem;
-  background-color: #dfded4;
-  color: #5d5c5c;
-}
-
-main {
-  flex: 1;
+h1,
+h2 {
+filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
 }
 
 #content {
@@ -59,24 +27,26 @@ main {
   border-radius: 1rem;
   background-color: #dfded4;
   color: #5d5c5c;
+  filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
 }
 
 #directory {
   display: flex;
   flex-direction: column;
   align-items: center;
+  filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
 }
 
 #directory h2 {
   border: 0.3rem solid #333;
+    background-color: #dfded4;
+
 }
 
 #dirtable {
   border: 0.3rem solid #333;
   margin-top: -0.3rem;
   padding: 0.8em;
-  /* padding-left: 1em;
-  padding-right: 1em; */
   border-radius: 1rem;
   background-color: #dfded4;
   color: #5d5c5c;
@@ -84,6 +54,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
 
   min-width: 33vw;
 
@@ -94,4 +65,27 @@ main {
 
 #dirtable .link {
   color: #5d5c5c;
+}
+
+.landingimg {
+  display:block;
+  margin: 0.3rem auto;
+  margin-top: 2.5vh;
+
+  border-radius: 50%;
+  outline: 0.3rem solid #333;
+  outline-offset: -1px;
+
+  width: 60vh;
+  height: 60vh;
+  max-width: 90vw;
+  max-height: 90vw;
+  aspect-ratio: 1 / 1;
+
+  box-shadow: 0 0 2rem 0.5rem rgba(0, 0, 0, 0.3);
+
+  object-fit: cover;
+  object-position: center;
+  position: relative;
+  z-index: 1;
 }
