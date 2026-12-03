@@ -1,2 +1,98 @@
-  const initialVh = window.innerHeight * 0.01;
-  document.documentElement.style.setProperty('--initial-vh', `${initialVh}px`);
+const initialVh = window.innerHeight * 0.01;
+document.documentElement.style.setProperty("--initial-vh", `${initialVh}px`);
+
+// dependencies/scripts/letters.js
+
+export async function loadMonthLetters({
+  folderPath,
+  monthNum,
+  year,
+  startDay = 1,
+  endDay = null,
+}) {
+  const navLinksContainer = document.querySelector(".nav-links");
+  const mainContainer = document.querySelector("main");
+
+  // Automatically calculate days in the month if endDay isn't provided
+  const maxDays =
+    endDay || new Date(Number(year), Number(monthNum), 0).getDate();
+  const formattedMonth = String(monthNum).padStart(2, "0");
+
+  // 1. Fetch all days in the range in parallel
+  const fetchPromises = [];
+  for (let day = startDay; day <= maxDays; day++) {
+    fetchPromises.push(
+      fetch(`${folderPath}/${day}.txt`)
+        .then(async (res) => {
+          if (!res.ok) return null;
+          return { day, text: await res.text() };
+        })
+        .catch(() => null),
+    );
+  }
+
+  const results = await Promise.all(fetchPromises);
+  const existingLetters = results.filter((item) => item !== null);
+
+  // 2. Build navbar links and sections
+  existingLetters.forEach(({ day, text }) => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `#${day}`;
+    a.textContent = day;
+    li.appendChild(a);
+    navLinksContainer.appendChild(li);
+
+    const formattedDay = String(day).padStart(2, "0");
+
+    const section = document.createElement("section");
+    section.id = `${day}`;
+
+    const h3 = document.createElement("h3");
+    h3.className = "dateClass";
+    h3.textContent = `${formattedMonth}-${formattedDay}-${year}`;
+
+    const contentDiv = document.createElement("div");
+    contentDiv.className = "contentdiv";
+
+    const p = document.createElement("p");
+    p.id = `c-${day}`;
+    p.className = "content";
+    p.textContent = text;
+
+    contentDiv.appendChild(p);
+    section.appendChild(h3);
+    section.appendChild(contentDiv);
+    mainContainer.appendChild(section);
+  });
+
+  // 3. Activate scrollspy observer
+  setupScrollObserver();
+}
+
+function setupScrollObserver() {
+  const sections = document.querySelectorAll("main section");
+  const navLinks = document.querySelectorAll(".nav-links a");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const currentId = entry.target.getAttribute("id");
+
+          navLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === `#${currentId}`) {
+              link.classList.add("active");
+            }
+          });
+        }
+      });
+    },
+    {
+      rootMargin: "-20% 0px -65% 0px",
+    },
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}

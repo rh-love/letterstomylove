@@ -4,6 +4,10 @@
   --background-color: peachpuff;
 }
 
+.titleDiv h1 {
+  color: #6e6e6e;
+}
+
 section {
   position:relative;
   z-index: 2;
