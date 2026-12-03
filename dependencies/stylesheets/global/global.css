@@ -61,7 +61,8 @@ main {
 
 @media (max-width: 768px) {
   .content {
-    max-width: 95vw;
+  margin-left: var(--letter-margin);
+  margin-right: var(--letter-margin);
   }
 }
 

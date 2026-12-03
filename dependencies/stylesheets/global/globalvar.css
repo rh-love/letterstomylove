@@ -4,4 +4,5 @@
   --transparent-color: #ffffff00;
   --secondary-color: #333;
   --tertiary-y: #d1c47a;
+  --letter-margin: clamp(1rem, 22vw - 8rem, 15vw);
 }

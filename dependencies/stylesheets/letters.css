@@ -1,5 +1,5 @@
 @import url("global/globalvar.css");
-@import url(global/fonts.css);
+@import url("global/fonts.css");
 
 * {
   box-sizing: border-box;
@@ -15,8 +15,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+   gap: 1.5rem;
   background-color: var(--secondary-color);
-  padding: 1rem 2rem;
+  padding: 1rem clamp(1rem, 2.5vw, 2rem);
 
   position: sticky;
   top: 0;
@@ -28,33 +29,38 @@ body {
   font-family: "Mea Culpa", script;
   font-size: 2rem;
   text-decoration: none;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+
+  font-size: clamp(0.65rem, 1.3vw, 1rem);
+  gap: 1.5em;
+  min-width:0;
 }
 
 .nav-links a {
   color: #cbd5e1;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1em;
   transition: color 0.2s ease;
 
   font-family: "Trispace", sans-serif;
 
-  border: 0.01rem solid #dfded400;
-  
-    border-radius: 50%;
-
+  border: 0.01em solid #dfded400;
+  border-radius: 50%;
 
   display: inline-flex;
   justify-content: center;
   align-items: center;
 
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 1.7em;
+  height: 1.7em;
+  flex-shrink: 0;
 }
 
 .nav-links a:hover {
@@ -78,7 +84,7 @@ body {
 }
 
 .titleDiv {
-  margin-bottom: -5vh;
+  margin-bottom: (var(--initial-vh, 1vh) * -5);
 }
 
 h1 {
@@ -86,7 +92,7 @@ h1 {
 }
 
 section {
-  margin-top: 10vh;
+  margin-top: calc(var(--initial-vh, 1vh) * 10);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -104,8 +110,8 @@ section {
   margin-top: 0;
   white-space: pre-wrap;
   text-align: justify;
-  margin-left: 20vw;
-  margin-right: 20vw;
+  margin-left: 15vw;
+  margin-right: 15vw;
 
   font-family: "Libre Baskerville", serif;
   font-weight: bold;
@@ -113,4 +119,11 @@ section {
   font-size: 1.5rem;
 
   color: #474646;
+}
+
+@media (max-width: 768px) {
+  .content {
+  margin-inline: max(1rem, 5vw);
+  font-size: 12px;
+  }
 }

@@ -1,0 +1,102 @@
+# Windows Setup Guide: NVM, Node.js, and npm (PowerShell)
+
+A complete step-by-step reference for installing `nvm-windows`, configuring environment variables manually if needed, installing Node.js LTS, and updating `npm`.
+
+---
+
+## 1. Install `nvm-windows`
+1. Open PowerShell (or the VS Code integrated terminal).
+2. Run the Winget install command:
+   ```powershell
+   winget install CoreyButler.NVMforWindows
+   ```
+3. Completely refresh your terminal so it loads new environment variables:
+   * In **VS Code**: Click the **Trash Can icon** (`Kill Terminal`) on the terminal panel and open a new one (`Ctrl + Shift + ~`), or run `Developer: Reload Window` from the Command Palette (`Ctrl + Shift + P`).
+   * Or pull the updated `PATH` directly into your current session:
+     ```powershell
+     \$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+     ```
+4. Test the installation:
+   ```powershell
+   nvm version
+   ```
+
+---
+
+## 2. Troubleshooting: Fix `nvm` Not Recognized or Missing `settings.txt`
+If `nvm` is still not recognized or throws `ERROR open \settings.txt: The system cannot find the file specified`, configure the paths manually:
+
+### A. Locate `nvm.exe`
+Find the exact folder where `nvm.exe` is installed:
+```powershell
+Get-ChildItem -Path "env:LOCALAPPDATA", "env:APPDATA", "C:\Program Files", "C:\" -Filter "nvm.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+```
+
+### B. Set `NVM_HOME`, `NVM_SYMLINK`, and `PATH`
+Replace `YOUR_NVM_FOLDER` below with the folder path found above (for example, `C:\Users\YourName\AppData\Local\nvm` or `C:\nvm4w`):
+```powershell
+\$nvmDir = "YOUR_NVM_FOLDER"
+\$symlinkDir = "C:\nvm4w\nodejs"
+
+# Save variables permanently for your Windows user
+[Environment]::SetEnvironmentVariable("NVM_HOME", \$nvmDir, "User")
+[Environment]::SetEnvironmentVariable("NVM_SYMLINK", \$symlinkDir, "User")
+[Environment]::SetEnvironmentVariable("Path", \$env:Path + ";nvmDir;symlinkDir", "User")
+
+# Apply immediately to the current PowerShell window
+\$env:NVM_HOME = \(nvmDir\)env:NVM_SYMLINK = \(symlinkDir\)env:Path += ";nvmDir;symlinkDir"
+```
+
+### C. Create `settings.txt` (If Missing)
+Generate `settings.txt` inside your NVM folder so `nvm` knows where to store Node versions:
+```powershell
+if (!(Test-Path "\$nvmDir\settings.txt")) {
+@"
+root: \$nvmDir
+path: \$symlinkDir
+arch: 64
+proxy: none
+"@ | Set-Content -Path "\$nvmDir\settings.txt" -Encoding ASCII
+}
+```
+
+---
+
+## 3. Install Node.js LTS and Update `npm`
+Once `nvm version` prints a version number:
+
+1. Install the latest Long-Term Support (LTS) version of Node.js:
+   ```powershell
+   nvm install lts
+   ```
+2. Activate that version:
+   ```powershell
+   nvm use lts
+   ```
+3. Update `npm` to the latest version:
+   ```powershell
+   npm install -g npm@latest
+   ```
+4. Verify both installations (works from any folder):
+   ```powershell
+   node -v
+   npm -v
+   ```
+
+---
+
+## 4. Setting Up a Project Folder (Single or Multiple Devices)
+* **First-time project setup:** Run inside your project folder to create `package.json`:
+  ```powershell
+  npm init -y
+  ```
+* **Moving to another device:** Do not run `npm init` again and do not sync `node_modules` (add `node_modules/` to `.gitignore`). Once `package.json` is on the new device, run:
+  ```powershell
+  npm install
+  ```
+* **Future Node/npm updates:**
+  ```powershell
+  nvm install lts
+  nvm use lts
+  npm install -g npm@latest
+  ```
