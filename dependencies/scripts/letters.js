@@ -1,7 +1,6 @@
 const initialVh = window.innerHeight * 0.01;
 document.documentElement.style.setProperty("--initial-vh", `${initialVh}px`);
 
-// dependencies/scripts/letters.js
 
 export async function loadMonthLetters({
   folderPath,
@@ -13,12 +12,14 @@ export async function loadMonthLetters({
   const navLinksContainer = document.querySelector(".nav-links");
   const mainContainer = document.querySelector("main");
 
-  // Automatically calculate days in the month if endDay isn't provided
+  const fileName = (window.location.pathname.split('/').pop())
+  const titleCaseName = fileName.charAt(0).toUpperCase() + fileName.slice(1).toLowerCase();
+  document.title = `LTML | ${titleCaseName}`
+
   const maxDays =
     endDay || new Date(Number(year), Number(monthNum), 0).getDate();
   const formattedMonth = String(monthNum).padStart(2, "0");
 
-  // 1. Fetch all days in the range in parallel
   const fetchPromises = [];
   for (let day = startDay; day <= maxDays; day++) {
     fetchPromises.push(
@@ -34,7 +35,6 @@ export async function loadMonthLetters({
   const results = await Promise.all(fetchPromises);
   const existingLetters = results.filter((item) => item !== null);
 
-  // 2. Build navbar links and sections
   existingLetters.forEach(({ day, text }) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
@@ -66,7 +66,6 @@ export async function loadMonthLetters({
     mainContainer.appendChild(section);
   });
 
-  // 3. Activate scrollspy observer
   setupScrollObserver();
 }
 
