@@ -1,11 +1,14 @@
 @import url("fonts.css");
+@import url("globalvar.css");
 
-:root {
-  --black: #000000;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background-color: peachpuff;
+  background-color: var(--background-color);
   margin-top: 0;
   margin-bottom: 0;
   display: flex;
@@ -60,4 +63,19 @@ main {
   .content {
     max-width: 95vw;
   }
+}
+
+.standardFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 1rem 2rem;
+
+  color: var(--background-color);
+
+  position: sticky;
+  z-index: 10000;
+
+  margin-top: 5vh;
 }

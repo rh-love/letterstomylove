@@ -1,6 +1,5 @@
-:root {
-  --subtitle-size: 2em;
-}
+@import url("global/globalvar.css");
+@import url(global/fonts.css);
 
 * {
   box-sizing: border-box;
@@ -9,15 +8,14 @@
 }
 
 body {
-  background-color: #dfded4;
-  margin-bottom: 5vh;
+  background-color: var(--background-color);
 }
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #333;
+  background-color: var(--secondary-color);
   padding: 1rem 2rem;
 
   position: sticky;
@@ -60,8 +58,8 @@ body {
 }
 
 .nav-links a:hover {
-    color: #333;
-    background-color: #dfded4;
+    color: var(--secondary-color);
+    background-color: var(--background-color);
     font-weight: bold;
 }
 
@@ -69,8 +67,8 @@ body {
 .nav-links a:active, 
 .nav-links a.active {
   color: #fff;
-  background-color: #d1c47a;
-  border-color: #d1c47a;
+  background-color: var(--tertiary-y);
+  border-color: var(--tertiary-y);
 }
 
 @media (max-width:768px) {

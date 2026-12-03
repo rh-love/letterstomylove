@@ -1,5 +1,7 @@
+@import url("dependencies/stylesheets/global/global.css");
+
 :root {
-  --subtitle-size: 2em;
+  --background-color: peachpuff;
 }
 
 section {
