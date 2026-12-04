@@ -1,7 +1,6 @@
 const initialVh = window.innerHeight * 0.01;
 document.documentElement.style.setProperty("--initial-vh", `${initialVh}px`);
 
-// dependencies/scripts/letters.js
 
 export async function loadMonthLetters({
   folderPath,
@@ -12,14 +11,12 @@ export async function loadMonthLetters({
 }) {
   const navLinksContainer = document.querySelector(".nav-links");
   const mainContainer = document.querySelector("main");
-  const standardFoot = document.querySelector(".standardFoot");
 
   // Automatically calculate days in the month if endDay isn't provided
   const maxDays =
     endDay || new Date(Number(year), Number(monthNum), 0).getDate();
   const formattedMonth = String(monthNum).padStart(2, "0");
 
-  // 1. Fetch all days in the range in parallel
   const fetchPromises = [];
   for (let day = startDay; day <= maxDays; day++) {
     fetchPromises.push(
