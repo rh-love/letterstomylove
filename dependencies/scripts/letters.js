@@ -12,6 +12,7 @@ export async function loadMonthLetters({
 }) {
   const navLinksContainer = document.querySelector(".nav-links");
   const mainContainer = document.querySelector("main");
+  const standardFoot = document.querySelector(".standardFoot");
 
   // Automatically calculate days in the month if endDay isn't provided
   const maxDays =
@@ -34,7 +35,6 @@ export async function loadMonthLetters({
   const results = await Promise.all(fetchPromises);
   const existingLetters = results.filter((item) => item !== null);
 
-  // 2. Build navbar links and sections
   existingLetters.forEach(({ day, text }) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
@@ -65,6 +65,8 @@ export async function loadMonthLetters({
     section.appendChild(contentDiv);
     mainContainer.appendChild(section);
   });
+
+  standardFoot.insertAdjacentHTML("beforeend",`<span>Dedicated to the<span class="love">love</span>of my life.</span>`);
 
   // 3. Activate scrollspy observer
   setupScrollObserver();

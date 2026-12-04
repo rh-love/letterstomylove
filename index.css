@@ -9,13 +9,13 @@
 }
 
 section {
-  position:relative;
+  position: relative;
   z-index: 2;
 }
 
 h1,
 h2 {
-filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
 }
 
 #content {
@@ -24,10 +24,10 @@ filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
   text-align: center;
   margin-left: 20vw;
   margin-right: 20vw;
-  
+
   font-family: "PT Sans", serif;
   font-weight: 700;
-  
+
   border: 0.3em solid #333;
   padding: 0.8em;
   border-radius: 1rem;
@@ -36,32 +36,30 @@ filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
   filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
 }
 
-#directory {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
+.contentBoxDiv {
+  margin-top: 5vh;
 }
 
-#directory h2 {
+.contentBoxDiv h2 {
+  font-size: 1.5rem;
   border: 0.3rem solid #333;
-    background-color: #dfded4;
+  padding: 0.2rem 1rem;
+  background-color: #dfded4;
+  filter: none;
 
+  text-transform: uppercase;
+
+  font-family: "Domine", serif;
+
+  padding-left: 1em;
+  padding-right: 1em;
+  border-radius: 1rem;
+  color: #5d5c5c;
 }
 
 #dirtable {
-  border: 0.3rem solid #333;
-  margin-top: -0.3rem;
-  padding: 0.8em;
-  border-radius: 1rem;
-  background-color: #dfded4;
-  color: #5d5c5c;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-
+  margin-top: -0.2rem;
+  padding: 0.8rem;
   min-width: 33vw;
 
   font-size: 1.2em;
@@ -74,7 +72,7 @@ filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
 }
 
 .landingimg {
-  display:block;
+  display: block;
   margin: 0.3rem auto;
   margin-top: 2.5vh;
 
