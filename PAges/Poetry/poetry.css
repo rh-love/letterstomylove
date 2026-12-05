@@ -1,20 +1,37 @@
+@import url("../../dependencies/stylesheets/global/globalvar.css");
+
 .nav-links a {
     border: 0.2em solid #dfded400;
-    color: #dfded4;
+    background-color: #dfded4;
+    color: var(--secondary-color);
     padding-left: 0.3rem;
     padding-right: 0.3rem;
 }
 .nav-links a:hover {
-    color: #dfded400;
+    color: #dfded4;
+    background-color: #dfded400;
     border: 0.2em solid #dfded4;
 }
+
+.nav-links a:active {
+    background-color: var(--tertiary-y);
+    border-color: #dfded400
+}
+
+.contentBoxDiv {
+    max-width: 65vw;
+}
+
 .contentBoxDiv div {
     margin-bottom: 2rem;
-    max-width: 65vw;
+    max-width: 100%;
+    min-width: 75%;
 }
 
 .content {
     font-size: 1.4rem;
     font-style: italic;
-    font-family: 
+    /* font-family: ""; */
+    white-space: pre-line;
+    text-align: left;
 }

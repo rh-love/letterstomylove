@@ -22,19 +22,25 @@ for(let i = 0; i < csvInfo.length; i++) {
   const quote = active.quote
   const date = active.date
 
+  console.log(date)
+  console.log(typeof(date))
   tag =`<div>
   <span class="content">${quote}</span>
-  <span class="author">–${author}, ${date}</span>
-  </div>`;
+  <span class="author">–${author}`;
+
+  if (date === "") {
+    tag += `</span></div>`
+  } else {
+    tag += `, ${date}</span></div>`
+  }
 
 
 
   html += tag
 }
 
-console.log(html)
 contentBox.innerHTML = html;
 
-document.getElementById().addEventListener("click", function () {
+document.getElementById("fontButton").addEventListener("click", function () {
   console.log("clicked")
-});
+},);
