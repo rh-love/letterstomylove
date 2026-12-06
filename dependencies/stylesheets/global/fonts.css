@@ -2,8 +2,7 @@
 /* Lexend */
 @font-face {
   font-family: "Lexend";
-  src: url("../../fonts/Lexend/Lexend-VariableFont_wght.ttf")
-    format("truetype");
+  src: url("../../fonts/Lexend/Lexend-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -33,8 +32,7 @@
 /* Mea Culpa */
 @font-face {
   font-family: "Mea Culpa";
-  src: url("../../fonts/Mea_Culpa/MeaCulpa-Regular.ttf")
-    format("truetype");
+  src: url("../../fonts/Mea_Culpa/MeaCulpa-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -69,8 +67,7 @@
 }
 @font-face {
   font-family: "Courier Prime";
-  src: url("../../fonts/Courier_Prime/CourierPrime-Bold.ttf")
-    format("truetype");
+  src: url("../../fonts/Courier_Prime/CourierPrime-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: bold;
   font-display: swap;
@@ -95,8 +92,7 @@
 /* Domine */
 @font-face {
   font-family: "Domine";
-  src: url("../../fonts/Domine/Domine-VariableFont_wght.ttf")
-    format("truetype");
+  src: url("../../fonts/Domine/Domine-VariableFont_wght.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -181,8 +177,7 @@
 }
 @font-face {
   font-family: "PT Sans";
-  src: url("../../fonts/PT_Sans/PTSans-BoldItalic.ttf")
-    format("truetype");
+  src: url("../../fonts/PT_Sans/PTSans-BoldItalic.ttf") format("truetype");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -241,8 +236,7 @@
 /* Beau Rivage */
 @font-face {
   font-family: "Beau Rivage";
-  src: url("../../fonts/Beau_Rivage/BeauRivage-Regular.ttf")
-    format("truetype");
+  src: url("../../fonts/Beau_Rivage/BeauRivage-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;

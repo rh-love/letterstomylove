@@ -1,73 +1,73 @@
 @import url("../../dependencies/stylesheets/global/globalvar.css");
 
 .nav-links a {
-    border: 0.2em solid #dfded400;
-    background-color: #dfded4;
-    color: var(--secondary-color);
-    padding-left: 0.3rem;
-    padding-right: 0.3rem;
+  border: 0.2em solid #dfded400;
+  background-color: #dfded4;
+  color: var(--secondary-color);
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
 }
 .nav-links a:hover {
-    color: #dfded4;
-    background-color: #dfded400;
-    border: 0.2em solid #dfded4;
+  color: #dfded4;
+  background-color: #dfded400;
+  border: 0.2em solid #dfded4;
 }
 
 .nav-links a:active {
-    background-color: var(--tertiary-y);
-    border-color: #dfded400;
+  background-color: var(--tertiary-y);
+  border-color: #dfded400;
 }
 
 .contentBoxDiv {
-    max-width: 65vw;
+  max-width: 65vw;
 }
 
 .contentBoxDiv div {
-    margin-bottom: 2rem;
-    max-width: 100%;
-    /* min-width: 75%; */
+  margin-bottom: 2rem;
+  max-width: 100%;
+  /* min-width: 75%; */
 }
 
 .content {
-    font-size: 2rem;
-    font-family: "Beau Rivage", cursive;
-    white-space: pre-line;
-    text-align: left;
+  font-size: 2rem;
+  font-family: "Beau Rivage", cursive;
+  white-space: pre-line;
+  text-align: left;
 }
 
 .content.font2 {
-    font-style: italic;
-    font-family: "PT Sans", sans-serif;
-    font-size: 1.4rem;
+  font-style: italic;
+  font-family: "PT Sans", sans-serif;
+  font-size: 1.4rem;
 }
 
 .content .love {
-    font-size: 1.8rem;
-    font-style: italic;
-    margin-left: 0.24rem;
+  font-size: 1.8rem;
+  font-style: italic;
+  margin-left: 0.24rem;
 }
 
 .love.font3,
 .content.font3 {
-    font-family: "Arial", sans-serif;
-    font-size: 1.4rem;
+  font-family: "Arial", sans-serif;
+  font-size: 1.4rem;
 }
 
 .love.font3 {
-    margin-left: 0;
-    margin: 0;
-    font-style: normal;
+  margin-left: 0;
+  margin: 0;
+  font-style: normal;
 }
 
 .author {
-    /* width:100%; */
-    text-align: right;
+  /* width:100%; */
+  text-align: right;
 }
 
 .love.beau {
-    font-family: "Beau Rivage", cursive;
-    font-style: normal;
-    font-size: 2rem;
-    margin: 0;
-    margin-left: 0;
+  font-family: "Beau Rivage", cursive;
+  font-style: normal;
+  font-size: 2rem;
+  margin: 0;
+  margin-left: 0;
 }

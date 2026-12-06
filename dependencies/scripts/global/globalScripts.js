@@ -8,7 +8,7 @@ export async function importCSV(url) {
   const text = await response.text();
   const rows = [];
   let row = [];
-  let cell = '';
+  let cell = "";
   let inQuotes = false;
 
   for (let i = 0; i < text.length; i++) {
@@ -27,20 +27,20 @@ export async function importCSV(url) {
     } else {
       if (char === '"') {
         inQuotes = true;
-      } else if (char === ',') {
+      } else if (char === ",") {
         row.push(cell.trim());
-        cell = '';
-      } else if (char === '\r' && nextChar === '\n') {
+        cell = "";
+      } else if (char === "\r" && nextChar === "\n") {
         row.push(cell.trim());
         rows.push(row);
         row = [];
-        cell = '';
+        cell = "";
         i++;
-      } else if (char === '\n' || char === '\r') {
+      } else if (char === "\n" || char === "\r") {
         row.push(cell.trim());
         rows.push(row);
         row = [];
-        cell = '';
+        cell = "";
       } else {
         cell += char;
       }
@@ -54,12 +54,15 @@ export async function importCSV(url) {
   }
 
   const headers = rows[0];
-  return rows.slice(1)
-    .filter(r => r.some(val => val !== '')) // Skip completely blank lines
-    .map(r => headers.reduce((obj, header, index) => {
-      obj[header] = r[index] ?? '';
-      return obj;
-    }, {}));
+  return rows
+    .slice(1)
+    .filter((r) => r.some((val) => val !== "")) // Skip completely blank lines
+    .map((r) =>
+      headers.reduce((obj, header, index) => {
+        obj[header] = r[index] ?? "";
+        return obj;
+      }, {}),
+    );
 }
 
 export async function renderQuotes(csvPath, highlightLove = false) {
@@ -70,7 +73,7 @@ export async function renderQuotes(csvPath, highlightLove = false) {
 
   navBar.insertAdjacentHTML(
     "beforeend",
-    `<ul class="nav-links"><a id="fontButton">Change Font</a></ul>`
+    `<ul class="nav-links"><a id="fontButton">Change Font</a></ul>`,
   );
 
   let html = "";
@@ -78,10 +81,13 @@ export async function renderQuotes(csvPath, highlightLove = false) {
     const active = csvInfo[i];
     const author = active.author;
     const date = active.date;
-    
+
     // Only apply the "love" span replacement if highlightLove is true
     const quote = highlightLove
-      ? active.quote.replaceAll(/\b(love)\b/gi, `<span class="love beau">$1</span>`)
+      ? active.quote.replaceAll(
+          /\b(love)\b/gi,
+          `<span class="love beau">$1</span>`,
+        )
       : active.quote;
 
     const dateText = date === "" ? "" : `, ${date}`;

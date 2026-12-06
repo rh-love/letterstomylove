@@ -54,7 +54,7 @@ export async function loadMonthLetters({
     const p = document.createElement("p");
     p.id = `c-${day}`;
     p.className = "content";
-    
+
     const safeText = text
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
