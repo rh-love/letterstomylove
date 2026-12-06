@@ -52,10 +52,15 @@ section {
 
   font-family: "Libre Baskerville", serif;
   font-weight: bold;
-
+  
   font-size: 1.5rem;
-
+  
   color: #474646;
+}
+
+.love {
+  font-family: "Libre Baskerville", serif;
+  margin:0;
 }
 
 @media (max-width: 768px) {

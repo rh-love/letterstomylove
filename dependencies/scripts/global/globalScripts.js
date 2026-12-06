@@ -61,3 +61,67 @@ export async function importCSV(url) {
       return obj;
     }, {}));
 }
+
+export async function renderQuotes(csvPath, highlightLove = false) {
+  const csvInfo = await importCSV(csvPath);
+
+  const contentBox = document.getElementById("contentBoxDiv");
+  const navBar = document.getElementById("navbar");
+
+  navBar.insertAdjacentHTML(
+    "beforeend",
+    `<ul class="nav-links"><a id="fontButton">Change Font</a></ul>`
+  );
+
+  let html = "";
+  for (let i = 0; i < csvInfo.length; i++) {
+    const active = csvInfo[i];
+    const author = active.author;
+    const date = active.date;
+    
+    // Only apply the "love" span replacement if highlightLove is true
+    const quote = highlightLove
+      ? active.quote.replaceAll(/\b(love)\b/gi, `<span class="love beau">$1</span>`)
+      : active.quote;
+
+    const dateText = date === "" ? "" : `, ${date}`;
+
+    html += `<div>
+      <span class="content">${quote}</span>
+      <span class="author">–${author}${dateText}</span>
+    </div>`;
+  }
+
+  contentBox.innerHTML = html;
+
+  let status = 1;
+  const content = document.querySelectorAll(".content");
+  const loveSpan = document.querySelectorAll(".content .love");
+  const fontButton = document.querySelector("#fontButton");
+
+  fontButton.addEventListener("click", function () {
+    if (status === 1) {
+      status = 2;
+      fontButton.classList.add("coralLink");
+      content.forEach((el) => el.classList.add("font2"));
+      loveSpan.forEach((el) => el.classList.remove("beau"));
+    } else if (status === 2) {
+      status = 3;
+      fontButton.classList.remove("coralLink");
+      fontButton.classList.add("lGreenLink");
+      content.forEach((el) => {
+        el.classList.remove("font2");
+        el.classList.add("font3");
+      });
+      loveSpan.forEach((el) => el.classList.add("font3"));
+    } else {
+      status = 1;
+      fontButton.classList.remove("lGreenLink");
+      content.forEach((el) => el.classList.remove("font3"));
+      loveSpan.forEach((el) => {
+        el.classList.remove("font3");
+        el.classList.add("beau");
+      });
+    }
+  });
+}

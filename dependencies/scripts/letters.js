@@ -1,7 +1,6 @@
 const initialVh = window.innerHeight * 0.01;
 document.documentElement.style.setProperty("--initial-vh", `${initialVh}px`);
 
-
 export async function loadMonthLetters({
   folderPath,
   monthNum,
@@ -55,7 +54,16 @@ export async function loadMonthLetters({
     const p = document.createElement("p");
     p.id = `c-${day}`;
     p.className = "content";
-    p.textContent = text;
+    
+    const safeText = text
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+
+    p.innerHTML = safeText.replaceAll(
+      /\b(love)\b/gi,
+      `<span class="love beau">$1</span>`,
+    );
 
     contentDiv.appendChild(p);
     section.appendChild(h3);
@@ -63,7 +71,10 @@ export async function loadMonthLetters({
     mainContainer.appendChild(section);
   });
 
-  standardFoot.insertAdjacentHTML("beforeend",`<span>Dedicated to the<span class="love">love</span>of my life.</span>`);
+  standardFoot.insertAdjacentHTML(
+    "beforeend",
+    `<span>Dedicated to the<span class="love">love</span>of my life.</span>`,
+  );
 
   // 3. Activate scrollspy observer
   setupScrollObserver();

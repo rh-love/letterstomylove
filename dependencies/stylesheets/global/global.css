@@ -72,6 +72,20 @@ body {
   border-color: var(--tertiary-y);
 }
 
+
+#fontButton.coralLink {
+    background-color: lightcoral;
+    color: var(--background-color);
+    border-color: #dfded400
+}
+
+#fontButton.lGreenLink {
+    background-color: lightsteelblue;
+    color: var(--background-color);
+    border-color: #dfded400
+}
+
+
 @media (max-width: 768px) {
   .navbar {
     display: none;
@@ -148,7 +162,7 @@ main {
   align-items: center;
   text-align: center;
   
-  font-family: "PT Sans", serif;
+  font-family: "PT Sans", sans-serif;
   font-weight: 700;
 }
 
@@ -204,4 +218,5 @@ main {
   margin-left: 0.35rem;
   margin-right: 0.27rem;
   line-height:1;
+  font-style: normal;
 }
