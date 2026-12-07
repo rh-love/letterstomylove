@@ -10,6 +10,7 @@ export async function loadMonthLetters({
 }) {
   const navLinksContainer = document.querySelector(".nav-links");
   const mainContainer = document.querySelector("main");
+  const standardFoot = document.querySelector(".standardFoot")
 
   // Automatically calculate days in the month if endDay isn't provided
   const maxDays =
