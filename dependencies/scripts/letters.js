@@ -10,7 +10,7 @@ export async function loadMonthLetters({
 }) {
   const navLinksContainer = document.querySelector(".nav-links");
   const mainContainer = document.querySelector("main");
-  const standardFoot = document.querySelector(".standardFoot")
+  const standardFoot = document.querySelector(".standardFoot");
 
   // Automatically calculate days in the month if endDay isn't provided
   const maxDays =
@@ -32,6 +32,11 @@ export async function loadMonthLetters({
   const results = await Promise.all(fetchPromises);
   const existingLetters = results.filter((item) => item !== null);
 
+  const startDate = new Date(2026, 10, 18);
+  const msDay = 1000 * 60 * 60 * 24;
+
+  let mod10T = false;
+
   existingLetters.forEach(({ day, text }) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
@@ -48,6 +53,24 @@ export async function loadMonthLetters({
     const h3 = document.createElement("h3");
     h3.className = "dateClass";
     h3.textContent = `${formattedMonth}-${formattedDay}-${year}`;
+
+    const currentLetterDate = new Date(
+      Number(year),
+      Number(monthNum) - 1,
+      Number(day),
+    );
+    const daysElapsed = Math.round((currentLetterDate - startDate) / msDay);
+
+    let h4;
+    if (daysElapsed > 0 && daysElapsed % 10 === 0) {
+      mod10T = true;
+      h4 = document.createElement("h4");
+      h4.className = "daysSince";
+      h4.textContent = `${daysElapsed} days since Us`;
+      section.appendChild(h4);
+    } else {
+      mod10T = false;
+    }
 
     const contentDiv = document.createElement("div");
     contentDiv.className = "contentdiv";
@@ -68,6 +91,9 @@ export async function loadMonthLetters({
 
     contentDiv.appendChild(p);
     section.appendChild(h3);
+    if (mod10T) {
+      section.appendChild(h4);
+    }
     section.appendChild(contentDiv);
     mainContainer.appendChild(section);
   });
