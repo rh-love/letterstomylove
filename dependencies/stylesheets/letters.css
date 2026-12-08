@@ -62,6 +62,11 @@ section {
   margin: 0;
 }
 
+.daysSince {
+  font-family: "Petit Formal Script", cursive;
+  font-weight: bold;
+}
+
 @media (max-width: 768px) {
   .content {
     margin-inline: max(1rem, 5vw);
