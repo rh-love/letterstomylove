@@ -94,7 +94,7 @@ export async function renderQuotes(csvPath, highlightLove = false) {
 
     html += `<div>
       <span class="content">${quote}</span>
-      <span class="author">–${author}${dateText}</span>
+      <span class="author">–${author}<span class="italic">${dateText}</span></span>
     </div>`;
   }
 

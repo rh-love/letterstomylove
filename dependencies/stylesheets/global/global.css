@@ -220,3 +220,7 @@ main {
   line-height:1;
   font-style: normal;
 }
+
+.italic {
+    font-style: italic;
+}
