@@ -1,6 +1,8 @@
 const initialVh = window.innerHeight * 0.01;
 document.documentElement.style.setProperty("--initial-vh", `${initialVh}px`);
 
+const months = [ "January","February","March","April","May","June","July","August","September","October","November","December" ]
+
 export async function loadMonthLetters({
   folderPath,
   monthNum,
@@ -34,6 +36,24 @@ export async function loadMonthLetters({
 
   const startDate = new Date(2026, 10, 18);
   const msDay = 1000 * 60 * 60 * 24;
+  
+  let nextYear = year
+  let lastYear = year
+  const monthIndex = monthNum - 1
+  let nextMonthIndex = monthIndex + 1
+  let lastMonthIndex = monthIndex - 1
+  
+  if(monthNum >= 12) {
+  nextYear++
+  nextMonthIndex = 0
+  } else if (monthNum <= 1) {
+	  lastYear--
+	  lastMonthIndex = 11
+  }
+  
+  const nextMonth = months[nextMonthIndex]
+  const lastMonth = months[lastMonthIndex]
+
 
   let mod10T = false;
 
@@ -98,10 +118,47 @@ export async function loadMonthLetters({
     mainContainer.appendChild(section);
   });
 
+	const nextMonthLower = nextMonth.toLowerCase()
+	const lastMonthLower = lastMonth.toLowerCase()
+  async function pageExists(url) {
+  try {
+    const response = await fetch(url, { method: "HEAD" });
+    return response.ok; // Returns true if status is 200-299, false if 404
+  } catch (error) {
+    return false;
+  }
+}
+
+async function renderFooter() {
+  const prevUrl = `../${lastMonth}/${lastMonthLower}.html`;
+  const nextUrl = `../${nextMonth}/${nextMonthLower}.html`;
+
+  // Check both URLs at the same time for faster loading
+  const [hasPrev, hasNext] = await Promise.all([
+    pageExists(prevUrl),
+    pageExists(nextUrl),
+  ]);
+
+  // Only generate the link HTML if the page actually exists
+  const prevLink = hasPrev
+    ? `<span><a id="footNavBtn" href="${prevUrl}">To ${lastMonth} ${lastYear}</a></span>`
+    : "";
+
+  const nextLink = hasNext
+    ? `<span><a id="footNavBtn" href="${nextUrl}">To ${nextMonth} ${nextYear}</a></span>`
+    : "";
+
+  // Only wrap in a <div> if at least one link exists
+  const navDiv = prevLink || nextLink ? `<div id="footNavDiv">${prevLink}${nextLink}</div>` : "";
+
   standardFoot.insertAdjacentHTML(
     "beforeend",
-    `<span>Dedicated to the<span class="love">love</span>of my life.</span>`,
+    `${navDiv}
+    <span>Dedicated to the<span class="love">love</span>of my life.</span>`
   );
+}
+
+renderFooter();
 
   // 3. Activate scrollspy observer
   setupScrollObserver();
