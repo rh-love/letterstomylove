@@ -73,3 +73,26 @@ section {
     font-size: 12px;
   }
 }
+
+@media (min-width: 768px) {
+#footNavBtn {
+	border: 2px solid var(--background-color);
+	padding: 0.2em;
+	color: var(--secondary-color);
+	text-transform: uppercase;
+	background-color: var(--background-color);
+	font-family: Inter,sans-serif;
+	font-weight: bold;
+	border-radius: 0.3em;
+	text-decoration: none;
+}
+}
+
+#footNavDiv {
+
+	
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 0.2em
+}
