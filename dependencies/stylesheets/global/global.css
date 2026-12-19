@@ -84,15 +84,9 @@ body {
   border-color: #dfded400;
 }
 
-@media (max-width: 768px) {
-  .navbar {
-    display: none;
-  }
-}
-
 .logo {
   color: #ffffff;
-  font-family: "Mea Culpa", script;
+  font-family: "Mea Culpa", cursive;
   font-size: 2rem;
   text-decoration: none;
   flex-shrink: 0;
@@ -115,19 +109,20 @@ body {
 
 .titleDiv h1 {
   font-family: "Mea Culpa", cursive;
-  filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
 }
 
 .titleDiv h2 {
   font-size: 0.5em;
-  font-family: "Domine", serif;
+  text-transform: uppercase;
+  font-family: "Domine", serif; 
 
-  border: 0.1em solid #333;
-  padding: 0.1em;
-  padding-left: 1em;
-  padding-right: 1em;
-  border-radius: 1rem;
-  background-color: #dfded4;
+  border: 0.1em solid #333; 
+  padding: 0.1em; 
+  padding-left: 1em; 
+  padding-right: 1em; 
+  border-radius: 1rem; 
+  background-color: #dfded4; 
+  
   color: #5d5c5c;
 }
 
@@ -163,20 +158,6 @@ main {
   font-weight: 700;
 }
 
-.titleDiv h2 {
-  font-size: 0.5em;
-  text-transform: uppercase;
-  font-family: "Domine", serif;
-
-  border: 0.1em solid #333;
-  padding: 0.1em;
-  padding-left: 1em;
-  padding-right: 1em;
-  border-radius: 1rem;
-  background-color: #dfded4;
-  color: #5d5c5c;
-}
-
 .content {
   white-space: pre-wrap;
   text-align: center;
@@ -184,20 +165,14 @@ main {
   margin: 0 auto;
 }
 
-@media (max-width: 768px) {
-  .contentBoxDiv,
-  .content {
-    margin-left: var(--letter-margin);
-    margin-right: var(--letter-margin);
-  }
-}
-
 .standardFoot {
-  display: flex;
-  justify-content: space-between;
+  width: 100vw;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  */ justify-content: space-between; */
   align-items: center;
   background-color: #333;
-  padding: 1rem 2rem;
+  padding: 1rem 1rem;
 
   color: var(--background-color);
 
@@ -205,6 +180,29 @@ main {
   z-index: 10000;
 
   margin-top: 5vh;
+  
+  /* bottom: 0; */
+}
+
+.standardFoot > * {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  margin: 0;
+}
+
+.standardFoot > :first-child {
+  justify-self: start;
+}
+
+#footNavDiv {
+  justify-self: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.standardFoot > :last-child {
+  justify-self: end;
 }
 
 .love {
@@ -222,5 +220,58 @@ main {
 }
 
 #cName {
-  font-family: "Cadigan", sans-serif;
+  font-family: "cadogan", serif;
+  /* font-family: "sloop-script-one", serif; */
+  /* font-family: "adorn-coronet", serif; */
+  margin-top: -0.5em;
+  margin-bottom: -0.5em;
 }
+
+#copyR {
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    display: none;
+  }
+  .titleDiv h1 {
+  filter: none;
+  text-shadow: 0 0 1.2rem rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (min-width: 769px) {
+  .titleDiv h1 {
+    filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.3));
+  }
+}
+
+@media (max-width: 768px) {
+  .contentBoxDiv,
+  .content {
+    /* margin-left: var(--letter-margin);
+    margin-right: var(--letter-margin); */
+    margin: 5vh auto 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  #copyR {
+    display: none;
+  }
+}
+
+@media (max-width: 950px) {
+  .standardFoot {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    }
+
+	
+    #footNavDiv {
+	  display:none;
+    }
+}
+

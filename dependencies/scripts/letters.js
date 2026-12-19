@@ -163,12 +163,13 @@ export async function loadMonthLetters({
     // Only wrap in a <div> if at least one link exists
     const navDiv =
       prevLink || nextLink
-        ? `<div id="footNavDiv">${prevLink}${nextLink}</div>`
+        ? `<div class="footNavDiv" id="footNavDiv">${prevLink}${nextLink}</div>`
         : "";
 
     standardFoot.insertAdjacentHTML(
       "beforeend",
-      `${navDiv}
+      `<span><a id="copyR">&copy 2026 </a><a id="cName">Raymond Herrera</a></span>
+      ${navDiv}
     <span>Dedicated to the<a class="love">love</a>of my life.</span>`,
     );
   }

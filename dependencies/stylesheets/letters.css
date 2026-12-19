@@ -52,7 +52,7 @@ section {
   font-family: "Libre Baskerville", serif;
   font-weight: bold;
 
-  font-size: 1.5rem;
+  font-size: 1.2rem;
 
   color: #474646;
 }
@@ -60,6 +60,7 @@ section {
 .content .love {
   font-family: "Libre Baskerville", serif;
   margin: 0;
+  font-size: 1em;
 }
 
 .daysSince {
@@ -74,7 +75,6 @@ section {
   }
 }
 
-@media (min-width: 768px) {
   #footNavBtn {
     border: 2px solid var(--background-color);
     padding: 0.2em;
@@ -86,11 +86,17 @@ section {
     border-radius: 0.3em;
     text-decoration: none;
   }
-}
 
-#footNavDiv {
+.footNavDiv {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 0.2em;
 }
+/*
+@media (max-width: 899px) {
+  .navbar,
+  #footNavDiv {
+  display: none;
+  }
+}*/
