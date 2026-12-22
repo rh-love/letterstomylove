@@ -153,11 +153,11 @@ export async function loadMonthLetters({
 
     // Only generate the link HTML if the page actually exists
     const prevLink = hasPrev
-      ? `<span><a id="footNavBtn" href="${prevUrl}">To ${lastMonth} ${lastYear}</a></span>`
+      ? `<span><a id="footNavBtn" class="" href="${prevUrl}">To ${lastMonth} ${lastYear}</a></span>`
       : "";
 
     const nextLink = hasNext
-      ? `<span><a id="footNavBtn" href="${nextUrl}">To ${nextMonth} ${nextYear}</a></span>`
+      ? `<span><a id="footNavBtn" class="" href="${nextUrl}">To ${nextMonth} ${nextYear}</a></span>`
       : "";
 
     // Only wrap in a <div> if at least one link exists

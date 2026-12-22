@@ -8,6 +8,14 @@
 }
 
 body {
+  cursor: url("../../images/cursors/tsitp/Cursor\ 32x32.png") 2 2, auto;
+}
+
+.btn {
+  cursor: url("../../images/cursors/tsitp/Artboard\ a.png") 4 2, pointer;
+}
+
+body {
   background-color: var(--background-color);
   margin-top: 0;
   margin-bottom: 0;
@@ -213,6 +221,8 @@ main {
   margin-right: 0.27rem;
   line-height: 1;
   font-style: normal;
+
+  cursor: url("../../images/cursors/minecraft/minecraftHeart.png") 2 2, auto;
 }
 
 .italic {
